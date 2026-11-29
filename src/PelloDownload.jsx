@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from "react";
 const APP = {
   nom: "Pello",
   version: "1.0",
-  taille: "≈ 70 Mo", // à ajuster avec le poids réel de ton APK
-  apk: "/pello.apk", // chemin ou lien du fichier APK (mets-le dans public/ si tu utilises Vite)
+  taille: "≈ 129 Mo", // à ajuster avec le poids réel de ton APK
+  apk: "/application-f1db1060-1666-40bb-ada4-6b768db2863b.apk", // chemin ou lien du fichier APK (mets-le dans public/ si tu utilises Vite)
 };
 const MESSAGE = "Fait à la main, avec de la laine et des cailloux.";
 
@@ -196,8 +196,8 @@ const TUTO = [
     id: "reves", g: "plus", e: "🧭", t: "Rêves de voyage",
     r: "Plus, puis Rêves de voyage.",
     s: [
-      "« Ajouter un rêve » : choisis un pays, un nom, un statut (rêvé, en préparation, parti).",
-      "Ajoute la saison idéale, un budget, des notes et une photo.",
+      "« Ajouter un rêve » : choisis un pays, puis une ville (ou écris ton propre lieu), puis un statut (rêvé, en préparation, parti).",
+      "Ajoute la saison idéale, un budget en ariary, des notes et une photo.",
       "Filtre ta liste par statut.",
       "Passer un rêve sur « Parti » gratte le pays sur la carte.",
     ],
