@@ -8,7 +8,7 @@ const APP = {
   nom: "Pello",
   version: "1.0",
   taille: "≈ 129 Mo", // à ajuster avec le poids réel de ton APK
-  apk: "https://github.com/williamjamesmoriarty-13/Pello/releases/download/v1/application-f1db1060-1666-40bb-ada4-6b768db2863b.apk", // chemin ou lien du fichier APK (mets-le dans public/ si tu utilises Vite)
+  apk: "https://github.com/williamjamesmoriarty-13/Pello/releases/download/v1/perllilo.apk", // chemin ou lien du fichier APK (mets-le dans public/ si tu utilises Vite)
 };
 const MESSAGE = "Fait à la main, avec de la laine et des cailloux.";
 
