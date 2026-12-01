@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
    ───────────────────────────────────────────────────────────── */
 const APP = {
   nom: "Pello",
-  version: "1.0",
-  taille: "≈ 129 Mo", // à ajuster avec le poids réel de ton APK
-  apk: "https://github.com/williamjamesmoriarty-13/Pello/releases/download/v1/perllilo.apk", // chemin ou lien du fichier APK (mets-le dans public/ si tu utilises Vite)
+  version: "2.1.0",
+  taille: "≈ 127 Mo", // à ajuster avec le poids réel de ton APK
+  apk: "https://github.com/williamjamesmoriarty-13/Pello/releases/download/v2/perllilo-v2.apk", // chemin ou lien du fichier APK (mets-le dans public/ si tu utilises Vite)
 };
 const MESSAGE = "Fait à la main, avec de la laine et des cailloux.";
 
@@ -78,10 +78,20 @@ const TUTO = [
     ],
   },
   {
+    id: "collections", g: "collec", e: "🧺", t: "Créer ses collections",
+    r: "Coquillages, fleurs, plumes… autant que tu veux.",
+    s: [
+      "Sur l’accueil, touche « ＋ Collection » tout au bout des pastilles, ou va dans Réglages, puis « Gérer mes collections ».",
+      "Donne un nom, choisis un emoji et une couleur. Des idées toutes prêtes sont proposées.",
+      "Active « fiche géologique » si ce sont des pierres : la dureté et l’éclat apparaîtront sur leurs fiches.",
+      "Touche une collection pour la modifier. Si tu en supprimes une, ses trouvailles passent dans « Autres », rien n’est perdu.",
+    ],
+  },
+  {
     id: "ajout", g: "collec", e: "📷", t: "Ajouter une trouvaille",
     r: "Deux gestes : le + puis Trouvaille.",
     s: [
-      "L’appareil photo s’ouvre tout de suite. Prends ta photo (ou touche Galerie).",
+      "Rien ne s’ouvre tout seul : touche « Prendre une photo » ou « Choisir dans la galerie » pour utiliser une image que tu as déjà.",
       "Le nom est facultatif. Choisis la collection et la rareté.",
       "« Plus de détails » ajoute un type, des notes et des étiquettes.",
       "Touche Enregistrer. Le lieu s’ajoute tout seul quelques secondes après.",
@@ -212,14 +222,32 @@ const TUTO = [
     ],
   },
   {
-    id: "tricot", g: "plus", e: "🧶", t: "Tricot",
-    r: "Plus, puis Tricot.",
+    id: "tricot", g: "plus", e: "🧶", t: "Crochet et tricot", r: "Plus, puis Crochet et tricot.",
     s: [
-      "Crée un projet : nom, laine, aiguilles.",
+      "Crée un projet : nom, laine, aiguilles ou crochet.",
       "Le compteur a de très gros boutons +1 et −1, faciles à toucher sans regarder. Le téléphone vibre à chaque rang et l’écran reste allumé.",
       "L’alerte de motif te prévient tous les N rangs avec ton message.",
+      "Écris tes notes, ajoute une photo (appareil ou galerie).",
       "Quand c’est fini, touche « Projet terminé » : il rejoint tes réalisations.",
     ],
+  },
+  {
+    id: "crea", g: "plus", e: "🪡", t: "Broderie, couture et random shit", r: "Trois autres ateliers dans Plus, section Créer.",
+    s: [
+      "Broderie, Couture, et « Random shit I make out of boredom » fonctionnent comme le crochet : un projet avec photo, notes, matériaux et outils.",
+      "La broderie a aussi un compteur de points. La couture et les créations par ennui n’en ont pas.",
+      "Un projet terminé rejoint « Mes réalisations ».",
+    ],
+  },
+  {
+    id: "planner", g: "plus", e: "🗓️", t: "Daily planner", r: "Plus, section Organiser.",
+    s: [
+      "Choisis un jour dans la bande de la semaine. Les flèches changent de semaine, et un point rose marque les jours déjà remplis.",
+      "Ajoute des tâches, avec une heure si tu veux. Touche une tâche pour la cocher.",
+      "Une tâche pas faite ? Appui long : « À demain ». Ou glisse toutes les non faites d’un coup.",
+      "Note ton humeur, ta petite joie du jour et tes notes libres.",
+    ],
+    a: "Il n’y a jamais de retard affiché : ce qui n’est pas fait se glisse simplement au lendemain.",
   },
   {
     id: "camping", g: "plus", e: "🏕️", t: "Camping",
@@ -232,12 +260,26 @@ const TUTO = [
     ],
   },
   {
-    id: "anime", g: "plus", e: "📺", t: "Anime et manhwa",
-    r: "Trois listes : en cours, à voir, terminé.",
+    id: "anime", g: "plus", e: "📺", t: "Anime, manga, manhwa et manhua", r: "Trois listes : en cours, à voir, terminé.",
     s: [
-      "Ajoute un titre, son type, son statut et où tu en es (épisode ou chapitre).",
-      "Donne une note sur 5 étoiles et un court avis.",
+      "Ajoute un titre, choisis anime, manga, manhwa ou manhua, puis le statut et où tu en es (épisode ou chapitre).",
+      "Donne une note sur 5 étoiles et ton appréciation.",
       "Garde tes citations préférées : elles restent privées.",
+    ],
+  },
+  {
+    id: "books", g: "plus", e: "📚", t: "Books", r: "Les mêmes listes : en cours, à lire, terminé.",
+    s: [
+      "Ajoute le titre et l’auteur·rice, puis choisis un genre : straight romance, fantasy / fantastique, danmei, BL et m/m romance, horreur et thriller, ou autre.",
+      "Note où tu en es, donne une note sur 5 étoiles et ton appréciation.",
+      "Filtre ta liste par genre pour retrouver une envie précise.",
+    ],
+  },
+  {
+    id: "films", g: "plus", e: "🎬", t: "Films et séries", r: "Même principe que les livres.",
+    s: [
+      "Choisis film ou série, le statut, et où tu en es (saison, épisode).",
+      "Ajoute une note et ton appréciation.",
     ],
   },
   {
@@ -391,7 +433,7 @@ export default function PelloDownload() {
           <p className="pl-indice" aria-live="polite">{ouvert ? "Surprise !" : "Touche le cadeau"}</p>
           <h1 className="pl-titre">{APP.nom}</h1>
           <p className="pl-accroche">Garde tout ce qui te fascine au même endroit.</p>
-          <p className="pl-sous">Une appli faite à la main, rien que pour <b style={{color:'white'}}>Ralison Orean Perllilo</b>. Tes trouvailles, tes ciels, tes rêves de voyage, dans ta poche.</p>
+          <p className="pl-sous">Une appli faite à la main, rien que pour <b style={{ color: "white" }}> Ralison Orean Perllilo </b>. Tes trouvailles, tes ciels, tes rêves de voyage, dans ta poche.</p>
           <a ref={boutonHero} className="pl-btn pl-btn-grand" href={APP.apk} download onClick={telecharger}>
             Télécharger {APP.nom}
           </a>
